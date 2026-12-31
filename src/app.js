@@ -1,4 +1,6 @@
 import express from "express";
+import { createEnhancedHandler } from "./enhanced/handler.js";
+import { coreVersion, coreCommit } from "./version.js";
 import compression from "compression";
 import { createAccountStore } from "./accounts/store.js";
 import { createBanStore } from "./accounts/bans.js";
@@ -51,7 +53,7 @@ import { createPrimaryMissions } from "./profiles/missions.js";
 import { createHeldScores } from "./profiles/scores.js";
 import { ownsSaveTheWorld } from "./profiles/founders.js";
 import { createProfileStore } from "./profiles/store.js";
-import { requestLog, unknownRoute } from "./log.js";
+import { log, requestLog, unknownRoute } from "./log.js";
 import { createMatchmaker, parseBucket } from "./matchmaking/service.js";
 import { createSessionStore } from "./matchmaking/sessions.js";
 import { createStatsStore, isMainPlaylist } from "./stats/store.js";
@@ -363,6 +365,8 @@ export function createApp(config, context = createContext(config)) {
     context.payoutSettler.schedule();
   }
   app.use(originForm);
+  // Independent local workshop; no game data or account access.
+  if (config.dataDir) app.use("/enhanced", createEnhancedHandler({ dataDir: config.dataDir, version: coreVersion, commit: coreCommit, logger: message => log("Enhanced", message) }));
   // The IP each request came from, through the reverse proxy only when the admin panel says the backend is behind one
   // (network.js clientAddress, Core-Backend #227).
   app.use((req, res, next) => {

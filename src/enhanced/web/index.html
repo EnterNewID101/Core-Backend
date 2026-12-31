@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Core Enhanced Workshop</title><link rel="stylesheet" href="/enhanced/arena.css"><link rel="stylesheet" href="/enhanced/dashboard.css">
+<script defer src="/enhanced/content.js"></script><script defer src="/enhanced/designer.js"></script><script defer src="/enhanced/engine.js"></script><script defer src="/enhanced/dashboard.js"></script></head>
+<body><div class="workshop"><header><div><h1>Enhanced Workshop</h1><p>Signal Circuit · original standalone content</p></div><button id="refresh">Refresh health</button></header>
+<section class="overview" aria-label="Backend diagnostics"><div id="health">Checking local backend…</div><pre id="events"></pre></section>
+<main><section class="workspace"><h2>Profile library</h2><label>Saved profile <select id="profiles"><option value="">No profile selected</option></select></label>
+<div class="buttons"><button id="load">Load</button><button id="example">New example</button><button id="create">Save as new</button><button id="save">Save revision</button></div>
+<label>Revision backup <select id="backups"><option value="">No backups</option></select></label><button id="restore">Restore backup</button>
+<p id="revision">Unsaved draft</p><label>Import JSON pack <input id="import" type="file" accept=".json,application/json"></label><button id="export">Export pack</button>
+<h2>Mod switches</h2><div id="mods"></div><h2>Pack JSON</h2><textarea id="pack" rows="14" spellcheck="false" aria-label="Pack JSON"></textarea><button id="validate">Validate draft</button><output id="status" role="status" aria-live="polite"></output></section>
+<section class="editor"><h2>Visual content designer</h2><p>Edit original gadgets, loot weights, maps and modes. Validated changes stay in your draft until saved.</p><div id="designer"></div>
+<h2>Bot preview</h2><div class="buttons"><label>Mode <select id="mode"></select></label><label>Map <select id="map"></select></label><button id="simulate">Run local preview</button></div><pre id="preview"></pre>
+<p>Preview runs in this browser, not in a live game. Profiles do not change server gameplay or account data.</p></section></main></div></body></html>
