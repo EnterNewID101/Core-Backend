@@ -1,0 +1,7 @@
+body{display:block;margin:0;background:#10151f;color:#e3ebf8;font:15px system-ui,sans-serif}
+.workshop{max-width:1360px;margin:auto;padding:24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px}header h1{margin:0;font-size:28px}header p{color:#aab8ce;margin:6px 0}
+.overview{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0;padding:16px;background:#1a2334;border:1px solid #354157;border-radius:10px}
+main{display:grid;grid-template-columns:minmax(280px,350px) minmax(0,1fr);gap:18px}.workspace,.editor{min-width:0;background:#1a2334;padding:18px;border:1px solid #354157;border-radius:10px}
+h2{font-size:18px;margin:14px 0}label{display:block;margin:8px 0}button{margin:3px;cursor:pointer}button:disabled{opacity:.5;cursor:default}textarea{box-sizing:border-box;width:100%;max-width:100%;resize:vertical}select{max-width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font-size:12px}output{display:block;overflow-wrap:anywhere;margin:10px 0;color:#93e4c0}output.error{color:#ff9b9b}.buttons{flex-wrap:wrap}#mods label{display:flex;gap:8px;align-items:center}#designer{overflow:auto}
+@media(max-width:850px){main,.overview{grid-template-columns:1fr}.workshop{padding:12px}}
